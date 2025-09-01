@@ -1,0 +1,94 @@
+version: "3.1"
+
+intents:
+  - greet
+  - booking
+  - provide_name
+  - goodbye
+
+entities:
+  - name
+  - room_type
+  - guests
+  - checkin_date
+  - checkout_date
+
+slots:
+  name:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: name
+      - type: from_text
+        intent: provide_name
+
+  room_type:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: room_type
+      - type: from_text
+        intent: booking
+
+  guests:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: guests
+      - type: from_text
+        intent: booking
+
+  checkin_date:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: checkin_date
+      - type: from_text
+        intent: booking
+
+  checkout_date:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: checkout_date
+      - type: from_text
+        intent: booking
+
+forms:
+  booking_form:
+    required_slots:
+      - room_type
+      - guests
+      - checkin_date
+      - checkout_date
+
+responses:
+  utter_greet:
+    - text: "Hello! Welcome to Hotel Booker. How can I help you?"
+
+  utter_ask_name:
+    - text: "What name should I call you?"
+
+  utter_ask_room_type:
+    - text: "Which room type would you like (economy, standard, deluxe)?"
+
+  utter_ask_guests:
+    - text: "How many guests?"
+
+  utter_ask_checkin_date:
+    - text: "What is your check-in date? (e.g., 2025-09-05)"
+
+  utter_ask_checkout_date:
+    - text: "What is your check-out date? (e.g., 2025-09-07)"
+
+  utter_goodbye:
+    - text: "Goodbye! Have a great day."
+
+actions:
+  - action_greet_with_name
+  - action_submit_booking

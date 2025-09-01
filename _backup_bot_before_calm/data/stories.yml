@@ -1,0 +1,26 @@
+version: "3.1"
+stories:
+
+- story: greet then start booking
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: book_room
+  - action: utter_booking_start
+  - action: utter_ask_room_type
+
+- story: fill booking details
+  steps:
+  - intent: inform
+  - action: utter_ask_checkin_date
+  - intent: inform
+  - action: utter_ask_checkout_date
+  - intent: inform
+  - action: utter_ask_guests
+  - intent: inform
+  - action: utter_confirm_booking
+
+- story: faq only
+  steps:
+  - intent: ask_faq
+  - action: action_answer_faq

@@ -1,0 +1,5 @@
+﻿.env
+**/.env
+models/
+__pycache__/
+*.tar.gz

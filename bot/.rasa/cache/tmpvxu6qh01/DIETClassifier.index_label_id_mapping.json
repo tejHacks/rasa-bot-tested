@@ -1,0 +1,10 @@
+{
+  "0": "affirm",
+  "1": "ask_faq",
+  "2": "booking",
+  "3": "deny",
+  "4": "greet",
+  "5": "inform",
+  "6": "set_language",
+  "7": "stop"
+}

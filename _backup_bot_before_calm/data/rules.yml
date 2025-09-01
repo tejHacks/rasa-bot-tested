@@ -1,0 +1,39 @@
+version: "3.1"
+
+rules:
+  # Personalized greeting when name is known
+  - rule: Personalized greet if name known
+    condition:
+      - slot_was_set:
+          - caller_name
+    steps:
+      - intent: greet
+      - action: action_personalized_greet
+
+  # Default greet: ask language
+  - rule: Default greet ask language
+    steps:
+      - intent: greet
+      - action: utter_greet_language
+
+  # Start the booking form on booking intent
+  - rule: Activate booking form
+    steps:
+      - intent: booking
+      - action: booking_form
+      - active_loop: booking_form
+
+  # Submit booking form
+  - rule: Submit booking form
+    condition:
+      - active_loop: booking_form
+    steps:
+      - action: booking_form
+      - active_loop: null
+      - action: utter_booking_summary
+
+  # Optional: explicit NLU fallback mapping to the same fallback utterance
+  - rule: NLU fallback
+    steps:
+      - intent: nlu_fallback
+      - action: utter_greet_language_repeat

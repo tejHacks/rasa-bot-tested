@@ -1,0 +1,29 @@
+﻿services:
+  rasa:
+    image: europe-west3-docker.pkg.dev/rasa-releases/rasa-pro/rasa-pro:3.11.0-latest
+    ports:
+      - "5005:5005"
+    volumes:
+      - ./bot:/app
+      - ./.rasa:/.rasa   # <-- This is the corrected line
+    environment:
+      - RASA_PRO_LICENSE=${RASA_PRO_LICENSE}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - LLM_API_HEALTH_CHECK=${LLM_API_HEALTH_CHECK}
+      - MPLCONFIGDIR=/tmp/matplotlib
+      - TF_CPP_MIN_LOG_LEVEL=3
+    command: run --enable-api --port 5005 --endpoints /app/endpoints.yml --cors "*" --debug
+    depends_on:
+      - action-server
+
+  action-server:
+    build: ./bot/actions
+    ports:
+      - "5055:5055"
+    volumes:
+      - ./bot/actions:/app/actions
+      - ./bot/endpoints.yml:/app/endpoints.yml:ro
+    environment:
+      - MPLCONFIGDIR=/tmp/matplotlib
+      - TF_CPP_MIN_LOG_LEVEL=3
+    command: start --actions actions --port 5055 --debug

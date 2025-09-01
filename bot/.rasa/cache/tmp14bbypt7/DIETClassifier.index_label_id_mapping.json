@@ -1,0 +1,11 @@
+{
+  "0": "affirm",
+  "1": "booking",
+  "2": "choose_language",
+  "3": "deny",
+  "4": "faq",
+  "5": "goodbye",
+  "6": "greet",
+  "7": "nlu_fallback",
+  "8": "provide_booking_details"
+}

@@ -1,0 +1,20 @@
+version: "3.1"
+
+recipe: default.v1
+language: en
+
+pipeline:
+  - name: WhitespaceTokenizer
+  - name: RegexFeaturizer
+  - name: LexicalSyntacticFeaturizer
+  - name: DIETClassifier
+    epochs: 40
+  - name: EntitySynonymMapper
+
+policies:
+  - name: RulePolicy
+  - name: MemoizationPolicy
+  - name: TEDPolicy
+    epochs: 20
+
+assistant_id: my-rasa-bot-20250831

@@ -1,0 +1,99 @@
+version: "3.1"
+
+intents:
+  - greet
+  - book_room
+  - inform
+  - affirm
+  - deny
+  - stop
+  - ask_faq
+
+entities:
+  - room_type
+  - checkin_date
+  - checkout_date
+  - guests
+  - name
+
+slots:
+  room_type:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: room_type
+      - type: from_text
+
+  checkin_date:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: checkin_date
+      - type: from_text
+
+  checkout_date:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: checkout_date
+      - type: from_text
+
+  guests:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: guests
+      - type: from_text
+
+  name:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: name
+      - type: from_text
+
+responses:
+  utter_greet_language:
+    - text: "Welcome to our hotel! What language would you prefer?"
+
+  utter_greet_language_repeat:
+    - text: "I didn’t catch that — which language would you prefer?"
+
+  utter_greet:
+    - text: "Hello! How can I help you today?"
+
+  utter_booking_start:
+    - text: "Great — let's book your room."
+
+  utter_ask_room_type:
+    - text: "What type of room would you like (single, double, suite)?"
+
+  utter_ask_checkin_date:
+    - text: "What is your check-in date? (YYYY-MM-DD)"
+
+  utter_ask_checkout_date:
+    - text: "What is your check-out date? (YYYY-MM-DD)"
+
+  utter_ask_guests:
+    - text: "How many guests?"
+
+  utter_confirm_booking:
+    - text: "Got it — {guests} guest(s), {room_type} room from {checkin_date} to {checkout_date}. Shall I confirm?"
+
+  utter_ask_rephrase:
+    - text: "Sorry, I didn't get that. Could you rephrase?"
+
+  utter_goodbye:
+    - text: "Thanks for calling. Goodbye!"
+
+actions:
+  - action_answer_faq
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

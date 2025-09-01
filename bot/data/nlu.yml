@@ -1,0 +1,14 @@
+version: "3.1"
+
+nlu:
+- intent: greet
+  examples: |
+    - hi
+    - hello
+    - hey
+
+- intent: book_room
+  examples: |
+    - I want to book a room
+    - Book a room
+    - Can I reserve a room

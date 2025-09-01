@@ -1,0 +1,25 @@
+version: "3.1"
+rules:
+  - rule: Greet path
+    steps:
+      - intent: greet
+      - action: action_greet_with_name
+
+  - rule: Activate booking form
+    steps:
+      - intent: booking
+      - action: booking_form
+      - active_loop: booking_form
+
+  - rule: Submit booking form
+    condition:
+      - active_loop: booking_form
+    steps:
+      - action: booking_form
+      - active_loop: null
+      - action: action_submit_booking
+
+  - rule: Say goodbye
+    steps:
+      - intent: goodbye
+      - action: utter_goodbye

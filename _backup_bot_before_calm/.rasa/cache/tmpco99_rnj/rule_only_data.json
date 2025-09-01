@@ -1,0 +1,8 @@
+{
+  "rule_only_slots": [
+    "caller_name"
+  ],
+  "rule_only_loops": [
+    "booking_form"
+  ]
+}

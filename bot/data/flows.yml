@@ -1,0 +1,44 @@
+version: "3.1"
+
+intents:
+  - greet
+  - booking
+  - faq  # since you have an faq_flow
+  - fallback  # for fallback flow
+
+responses:
+  utter_greet:
+    - text: "Hello! Welcome to Hotel Booker. How can I help you?"
+
+  utter_booking_response:
+    - text: "Great! I can help you with a booking. Can you tell me the room type and number of guests?"
+
+  utter_greet_language:
+    - text: "Hello! Please select a language: English, French, or Spanish."
+
+  utter_booking_summary:
+    - text: "Here is your booking summary. ✅"
+
+  utter_greet_language_repeat:
+    - text: "Sorry, I didn’t get that. Can you repeat your language choice?"
+
+actions:
+  - booking_form
+  - action_reset_all_slots
+  - action_answer_faq
+  - action_deactivate_loop  # because you referenced this in flows
+
+forms:
+  booking_form:
+    required_slots:
+      - room_type
+      - number_of_guests
+
+slots:
+  room_type:
+    type: text
+    influence_conversation: true
+
+  number_of_guests:
+    type: text
+    influence_conversation: true

@@ -1,0 +1,114 @@
+version: "3.1"
+nlu:
+
+- intent: greet
+  examples: |
+    - hello
+    - hi
+    - hey
+    - good morning
+    - good evening
+    - привет
+    - здравствуйте
+    - добрый день
+
+- intent: book_room
+  examples: |
+    - I want to book a room
+    - I'd like to reserve a room
+    - Please book a room
+    - I need a room from [2025-09-12](checkin_date) to [2025-09-14](checkout_date)
+    - Book a [double](room_type) for [2](guests) guests
+    - Reserve a [suite](room_type)
+    - Can you book a [single](room_type) for [1](guests)?
+    - I'd like a [standard](room_type) room next week
+    - I want to make a reservation
+    - Хочу забронировать номер
+    - Нужен номер с [2025-10-01](checkin_date) по [2025-10-03](checkout_date)
+    - Забронируйте [люкс](room_type), пожалуйста
+    - Мне нужен [двухместный](room_type) номер
+    - Хочу [стандарт](room_type) на [2](guests) гостя
+
+- intent: ask_faq
+  examples: |
+    - What time is breakfast?
+    - Is parking available?
+    - Do you allow pets?
+    - When does the pool close?
+    - Do you have airport shuttle?
+    - Is breakfast included?
+    - Do you have Wi-Fi?
+    - Есть ли парковка?
+    - Со скольки завтрак?
+    - Бассейн до скольки работает?
+    - У вас есть трансфер из аэропорта?
+    - Можно с животными?
+    - Есть ли бесплатный Wi-Fi?
+
+- intent: inform
+  examples: |
+    - [single](room_type)
+    - [double](room_type)
+    - [suite](room_type)
+    - [standard](room_type)
+    - [двухместный](room_type)
+    - [одноместный](room_type)
+    - [люкс](room_type)
+    - [стандарт](room_type)
+
+    - [2025-09-12](checkin_date)
+    - [2025-09-14](checkout_date)
+    - [2025-10-01](checkin_date)
+    - [2025-10-05](checkout_date)
+
+    - [1](guests)
+    - [2](guests)
+    - [3](guests)
+    - [4](guests)
+    - [2](guests) guests
+    - [2](guests) гостя
+
+    - check in on [2025-09-12](checkin_date)
+    - check out on [2025-09-14](checkout_date)
+    - for [2](guests) people
+    - I need a [double](room_type) room
+    - Нужен [люкс](room_type) на [2](guests)
+    - Заезд [2025-10-01](checkin_date)
+    - Выезд [2025-10-05](checkout_date)
+
+    - My name is [Nikolai](name)
+    - I'm [Joshua](name)
+    - Меня зовут [Николай](name)
+
+- intent: affirm
+  examples: |
+    - yes
+    - yeah
+    - correct
+    - confirm
+    - ok
+    - sure
+    - да
+    - верно
+    - конечно
+
+- intent: deny
+  examples: |
+    - no
+    - nope
+    - not now
+    - cancel that
+    - нет
+    - не нужно
+    - отменить
+
+- intent: stop
+  examples: |
+    - stop
+    - cancel
+    - end call
+    - goodbye
+    - thanks bye
+    - хватит
+    - отмена
+    - до свидания
